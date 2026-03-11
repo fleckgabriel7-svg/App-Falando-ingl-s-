@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Inglês Pro">
+    <link rel="apple-touch-icon" href="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Tour_Eiffel_Wikimedia_Commons.jpg/150px-Tour_Eiffel_Wikimedia_Commons.jpg">
+
+    <title>Inglês Pro - Domine a Pronúncia</title>
+    <style>
+        /* CSS RESET & VARIAVEIS DE CORES DARK */
+        :root {
+            --bg-page: #050507; 
+            --app-bg: #121216; 
+            --frame-border: #2a2a30; 
+            --border-color: rgba(255, 255, 255, 0.08);
+            --text-primary: #ffffff;
+            --text-secondary: #9aa0a6;
+            --accent-blue: #00e5ff; 
+            --accent-hover: #00b8d4;
+            --success-green: #2ecc71;
+            --error-red: #e74c3c;
+            --font-main: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-page);
+            color: var(--text-primary);
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .app-container {
+            background-color: var(--app-bg);
+            width: 100%;
+            max-width: 420px; 
+            height: 100%;
+            max-height: 850px; 
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.8);
+        }
+
+        header {
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+            background: rgba(255,255,255,0.01);
+        }
+
+        header h1 { font-size: 16px; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; color: var(--text-primary); }
+        header p { font-size: 11px; color: var(--accent-blue); margin-top: 4px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;}
+
+        .quadro-wrapper {
+            padding: 20px 20px 0 20px;
+        }
+
+        .quadro-imagem {
+            width: 100%;
+            height: 190px; 
+            border-radius: 16px; 
+            border: 6px solid var(--frame-border); 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.6), inset 0 0 15px rgba(0,0,0,0.3);
+            background-color: #2a2a30; 
+            background-size: cover;
+            background-position: center;
+            transition: background-image 0.8s ease-in-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tag-local {
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            background: rgba(0,0,0,0.7);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            color: #fff;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255,255,255,0.15);
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        }
+
+        .display-frase {
+            flex: 1; 
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 15px 25px;
+            text-align: center;
+        }
+
+        .frase-alvo { font-size: 26px; font-weight: 800; line-height: 1.3; color: var(--text-primary); margin-bottom: 8px; word-wrap: break-word; }
+        .traducao { font-size: 16px; color: var(--accent-blue); font-style: italic; font-weight: 500; margin-bottom: 20px; opacity: 0.9; }
+        
+        .feedback-area {
+            min-height: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .resultado { font-size: 22px; font-weight: 700; }
+        .correto { color: var(--success-green); }
+        .errado { color: var(--error-red); text-decoration: underline; text-underline-offset: 4px; }
+        .status-msg { font-size: 13px; color: var(--text-secondary); font-weight: 600; margin-top: 8px;}
+
+        .controles-container {
+            padding: 10px 20px 20px 20px;
+        }
+
+        .controles-voz { display: flex; justify-content: center; gap: 12px; }
+
+        .btn-action {
+            flex: 1;
+            border: none;
+            padding: 14px 0;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            color: #fff;
+        }
+
+        .btn-ouvir { background-color: rgba(255,255,255,0.06); border: 1px solid var(--border-color); color: var(--text-primary); }
+        .btn-ouvir:hover { background-color: rgba(255,255,255,0.1); }
+
+        .btn-gravar { background-color: var(--accent-blue); box-shadow: 0 4px 15px rgba(0,229,255,0.25); color: #000; }
+        .btn-gravar:hover { background-color: var(--accent-hover); transform: translateY(-2px); }
+        .btn-gravar.gravando { animation: pulsarRed 1.5s infinite; background-color: var(--error-red); color: #fff; box-shadow: 0 4px 15px rgba(231, 76, 60, 0.4); }
+
+        @keyframes pulsarRed {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.03); opacity: 0.8; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .painel-rodape {
+            background: rgba(0,0,0,0.4);
+            border-top: 1px solid var(--border-color);
+            padding: 15px;
+        }
+
+        .titulo-licoes { font-size: 11px; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; font-weight: bold; padding-left: 5px;}
+
+        .painel-botoes {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr); 
+            gap: 8px;
+            max-height: 130px; 
+            overflow-y: auto;
+            padding-right: 5px; 
+        }
+        
+        .painel-botoes::-webkit-scrollbar { width: 4px; }
+        .painel-botoes::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 2px; }
+
+        .botao-numero {
+            background-color: rgba(255,255,255,0.04);
+            color: var(--text-secondary);
+            border: 1px solid rgba(255,255,255,0.05);
+            padding: 10px 0;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 14px;
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+
+        .botao-numero:hover { background-color: rgba(255,255,255,0.1); color: var(--text-primary); }
+        .botao-numero.ativo { border-color: var(--accent-blue); color: var(--accent-blue); background: rgba(0,229,255,0.08); }
+        .botao-numero.concluido { background-color: var(--success-green); color: #fff; border-color: transparent; }
+
+        @media (min-height: 850px) {
+            .app-container { height: 95vh; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <header>
+            <h1>Inglês Pro</h1>
+            <p>Speak clearly, travel the world</p>
+        </header>
+
+        <div class="quadro-wrapper">
+            <div class="quadro-imagem" id="quadroImagem">
+                <div id="tagLocal" class="tag-local">📍 Carregando...</div>
+            </div>
+        </div>
+
+        <div class="display-frase">
+            <div class="frase-alvo" id="fraseAlvo">...</div>
+            <div class="traducao" id="traducaoPt">...</div>
+            
+            <div class="feedback-area">
+                <div class="resultado" id="resultadoTela"></div>
+                <div class="status-msg" id="status">Selecione uma lição abaixo.</div>
+            </div>
+        </div>
+
+        <div class="controles-container">
+            <div class="controles-voz">
+                <button class="btn-action btn-ouvir" id="btnOuvir">
+                    <i>🔊</i> Ouvir
+                </button>
+                <button class="btn-action btn-gravar" id="btnGravar">
+                    <i id="mic-icon">🎤</i> <span id="lbl-gravar">Falar</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="painel-rodape">
+            <div class="titulo-licoes">Módulos de Estudo</div>
+            <div class="painel-botoes" id="painelBotoes"></div>
+        </div>
+
+    </div>
+
+    <script>
+        const imagensDeFundo = [
+            { url: 'https://images.unsplash.com/photo-1511739001486-6bfe10ce785f?auto=format&fit=crop&w=800&q=80', nome: 'Torre Eiffel, Paris' },
+            { url: 'https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?auto=format&fit=crop&w=800&q=80', nome: 'Nova York, EUA' },
+            { url: 'https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?auto=format&fit=crop&w=800&q=80', nome: 'Tóquio, Japão' },
+            { url: 'https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=800&q=80', nome: 'Coliseu, Roma' },
+            { url: 'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=800&q=80', nome: 'Londres, Inglaterra' },
+            { url: 'https://images.unsplash.com/photo-1483729558449-99ef09a8c325?auto=format&fit=crop&w=800&q=80', nome: 'Rio de Janeiro, Brasil' },
+            { url: 'https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?auto=format&fit=crop&w=800&q=80', nome: 'Ópera de Sydney' },
+            { url: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=800&q=80', nome: 'Quioto, Japão' },
+            { url: 'https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=800&q=80', nome: 'Taj Mahal, Índia' },
+            { url: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=800&q=80', nome: 'Dubai, EAU' },
+            { url: 'https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=800&q=80', nome: 'Santorini, Grécia' },
+            { url: 'https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?auto=format&fit=crop&w=800&q=80', nome: 'Veneza, Itália' },
+            { url: 'https://images.unsplash.com/photo-1587595431973-160d0d94add1?auto=format&fit=crop&w=800&q=80', nome: 'Machu Picchu, Peru' },
+            { url: 'https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&fit=crop&w=800&q=80', nome: 'Muralha da China' },
+            { url: 'https://images.unsplash.com/photo-1539667468225-eebb663053e6?auto=format&fit=crop&w=800&q=80', nome: 'Pirâmides de Gizé' },
+            { url: 'https://images.unsplash.com/photo-1501504905252-473c47e087f8?auto=format&fit=crop&w=800&q=80', nome: 'Golden Gate, EUA' },
+            { url: 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=800&q=80', nome: 'Rota 66, EUA' },
+            { url: 'https://images.unsplash.com/photo-1518391846015-55a9cc003b25?auto=format&fit=crop&w=800&q=80', nome: 'Hollywood, EUA' },
+            { url: 'https://images.unsplash.com/photo-1552035489-3974ee0f04eb?auto=format&fit=crop&w=800&q=80', nome: 'Amsterdã, Holanda' },
+            { url: 'https://images.unsplash.com/photo-1511527661048-7fe73d85e9a4?auto=format&fit=crop&w=800&q=80', nome: 'Istambul, Turquia' },
+            { url: 'https://images.unsplash.com/photo-1526649661456-89c7ed4d00b8?auto=format&fit=crop&w=800&q=80', nome: 'Singapura' },
+            { url: 'https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=800&q=80', nome: 'Hong Kong' },
+            { url: 'https://images.unsplash.com/photo-1560930950-5ce20d36906f?auto=format&fit=crop&w=800&q=80', nome: 'Berlim, Alemanha' },
+            { url: 'https://images.unsplash.com/photo-1583422409516-15ec0a05c317?auto=format&fit=crop&w=800&q=80', nome: 'Barcelona, Espanha' },
+            { url: 'https://images.unsplash.com/photo-1551000673-f9c3c8d3da16?auto=format&fit=crop&w=800&q=80', nome: 'Atenas, Grécia' }
+        ];
+
+        // 250 Frases do Básico ao Avançado em Inglês
+        const listaDeFrases = [
+            // --- BÁSICO (1-100) ---
+            { en: "Hello, how are you?", pt: "Olá, como vai você?" },
+            { en: "Good morning.", pt: "Bom dia." },
+            { en: "Good afternoon.", pt: "Boa tarde." },
+            { en: "Good evening.", pt: "Boa noite (chegada)." },
+            { en: "What is your name?", pt: "Qual é o seu nome?" },
+            { en: "My name is John.", pt: "Meu nome é John." },
+            { en: "Nice to meet you.", pt: "Prazer em conhecê-lo." },
+            { en: "Where are you from?", pt: "De onde você é?" },
+            { en: "I am from Brazil.", pt: "Sou do Brasil." },
+            { en: "How old are you?", pt: "Quantos anos você tem?" },
+            { en: "I am twenty years old.", pt: "Tenho vinte anos." },
+            { en: "Do you speak English?", pt: "Você fala inglês?" },
+            { en: "I speak a little.", pt: "Falo um pouco." },
+            { en: "I do not understand.", pt: "Não entendo." },
+            { en: "Please speak more slowly.", pt: "Por favor, fale mais devagar." },
+            { en: "Can you repeat, please?", pt: "Pode repetir, por favor?" },
+            { en: "Thank you very much.", pt: "Muito obrigado(a)." },
+            { en: "You are welcome.", pt: "De nada." },
+            { en: "Excuse me.", pt: "Com licença." },
+            { en: "I am sorry.", pt: "Sinto muito." },
+            { en: "Yes, of course.", pt: "Sim, claro." },
+            { en: "No, thank you.", pt: "Não, obrigado(a)." },
+            { en: "See you later!", pt: "Até logo!" },
+            { en: "See you tomorrow!", pt: "Até amanhã!" },
+            { en: "Goodbye.", pt: "Adeus / Tchau." },
+            { en: "Where is the restroom?", pt: "Onde fica o banheiro?" },
+            { en: "How much is this?", pt: "Quanto custa isso?" },
+            { en: "It is very expensive.", pt: "É muito caro." },
+            { en: "Do you accept credit cards?", pt: "Aceitam cartão de crédito?" },
+            { en: "I need to go to the supermarket.", pt: "Preciso ir ao supermercado." },
+            { en: "I want to buy this.", pt: "Quero comprar isso." },
+            { en: "I am looking for a pharmacy.", pt: "Procuro uma farmácia." },
+            { en: "What time does it open?", pt: "A que horas abre?" },
+            { en: "It opens at eight.", pt: "Abre às oito." },
+            { en: "What time is it?", pt: "Que horas são?" },
+            { en: "It is three in the afternoon.", pt: "São três da tarde." },
+            { en: "I am hungry.", pt: "Estou com fome." },
+            { en: "I am very thirsty.", pt: "Estou com muita sede." },
+            { en: "A coffee, please.", pt: "Um café, por favor." },
+            { en: "The bill, please.", pt: "A conta, por favor." },
+            { en: "The food is delicious.", pt: "A comida está deliciosa." },
+            { en: "I do not eat meat.", pt: "Não como carne." },
+            { en: "Where is the train station?", pt: "Onde fica a estação de trem?" },
+            { en: "Turn left.", pt: "Vire à esquerda." },
+            { en: "Turn right.", pt: "Vire à direita." },
+            { en: "Go straight ahead.", pt: "Siga reto." },
+            { en: "It is very close.", pt: "Está muito perto." },
+            { en: "It is very far.", pt: "Está muito longe." },
+            { en: "I need a taxi.", pt: "Preciso de um táxi." },
+            { en: "I want a bus ticket.", pt: "Quero uma passagem de ônibus." },
+            { en: "My luggage is lost.", pt: "Minha bagagem está perdida." },
+            { en: "I have a reservation.", pt: "Tenho uma reserva." },
+            { en: "The room key, please.", pt: "A chave do quarto, por favor." },
+            { en: "What is the Wi-Fi password?", pt: "Qual é a senha do Wi-Fi?" },
+            { en: "The hotel is very beautiful.", pt: "O hotel é muito bonito." },
+            { en: "I need help, please.", pt: "Preciso de ajuda, por favor." },
+            { en: "Where is the hospital?", pt: "Onde fica o hospital?" },
+            { en: "Call the police.", pt: "Chame a polícia." },
+            { en: "I lost my passport.", pt: "Perdi meu passaporte." },
+            { en: "My head hurts.", pt: "Minha cabeça dói." },
+            { en: "I am very tired.", pt: "Estou muito cansado." },
+            { en: "I am very happy today.", pt: "Estou muito feliz hoje." },
+            { en: "She is my best friend.", pt: "Ela é minha melhor amiga." },
+            { en: "He is a good person.", pt: "Ele é uma boa pessoa." },
+            { en: "We are going home.", pt: "Nós vamos para casa." },
+            { en: "What are you doing?", pt: "O que você está fazendo?" },
+            { en: "I am working right now.", pt: "Estou trabalhando agora mesmo." },
+            { en: "I need to study English.", pt: "Preciso estudar inglês." },
+            { en: "This is very difficult.", pt: "Isso é muito difícil." },
+            { en: "This is very easy.", pt: "Isso é muito fácil." },
+            { en: "I forgot my keys.", pt: "Esqueci minhas chaves." },
+            { en: "Open the door, please.", pt: "Abra a porta, por favor." },
+            { en: "Close the window.", pt: "Feche a janela." },
+            { en: "Look at that car.", pt: "Olhe aquele carro." },
+            { en: "Why are you crying?", pt: "Por que você está chorando?" },
+            { en: "Because I am sad.", pt: "Porque estou triste." },
+            { en: "When is your birthday?", pt: "Quando é o seu aniversário?" },
+            { en: "My birthday is in May.", pt: "Meu aniversário é em maio." },
+            { en: "Which one do you prefer?", pt: "Qual você prefere?" },
+            { en: "I prefer the blue color.", pt: "Prefiro a cor azul." },
+            { en: "Who is that man?", pt: "Quem é aquele homem?" },
+            { en: "He is my older brother.", pt: "É meu irmão mais velho." },
+            { en: "How do you spell that?", pt: "Como se escreve isso?" },
+            { en: "I need to get some sleep.", pt: "Preciso dormir um pouco." },
+            { en: "Wake up early tomorrow.", pt: "Acorde cedo amanhã." },
+            { en: "I am taking a shower.", pt: "Estou tomando banho." },
+            { en: "Brush your teeth.", pt: "Escove os dentes." },
+            { en: "I love my family.", pt: "Amo minha família." },
+            { en: "Everything will be fine.", pt: "Tudo vai ficar bem." },
+            { en: "Never give up.", pt: "Nunca desista." },
+            { en: "You are doing great.", pt: "Você está indo muito bem." },
+            { en: "Let's try again.", pt: "Vamos tentar de novo." },
+            { en: "Practice makes perfect.", pt: "A prática leva à perfeição." },
+            { en: "I like listening to music.", pt: "Gosto de ouvir música." },
+            { en: "What is your favorite movie?", pt: "Qual é o seu filme favorito?" },
+            { en: "It is very hot today.", pt: "Faz muito calor hoje." },
+            { en: "It is raining outside.", pt: "Está chovendo lá fora." },
+            { en: "I have a dog and a cat.", pt: "Tenho um cachorro e um gato." },
+            { en: "Let's go to the beach.", pt: "Vamos à praia." },
+            { en: "I love reading books.", pt: "Adoro ler livros." },
+
+            // --- MÉDIO (101-150) ---
+            { en: "I think it is going to rain this afternoon.", pt: "Acho que vai chover esta tarde." },
+            { en: "Would you like to come to the movies with us?", pt: "Você gostaria de vir ao cinema conosco?" },
+            { en: "I am not sure what you mean.", pt: "Não tenho certeza do que você quer dizer." },
+            { en: "I would love to go, but I have a lot of work.", pt: "Eu adoraria ir, mas tenho muito trabalho." },
+            { en: "If you have any questions, please tell me.", pt: "Se você tiver alguma dúvida, por favor me diga." },
+            { en: "The restaurant was full, so we went to another one.", pt: "O restaurante estava cheio, então fomos a outro." },
+            { en: "It seems to me that this is the best option.", pt: "Me parece que esta é a melhor opção." },
+            { en: "Could you bring me a glass of water with ice?", pt: "Você poderia me trazer um copo d'água com gelo?" },
+            { en: "Tomorrow's meeting has been canceled.", pt: "A reunião de amanhã foi cancelada." },
+            { en: "I always wake up at six in the morning.", pt: "Sempre me levanto às seis da manhã." },
+            { en: "Yesterday we went to the park and then ate out.", pt: "Ontem fomos ao parque e depois jantamos fora." },
+            { en: "Tomorrow I have to take the car to the mechanic.", pt: "Amanhã tenho que levar o carro à oficina." },
+            { en: "I am learning English because I want to travel.", pt: "Estou aprendendo inglês porque quero viajar." },
+            { en: "The landscape from the mountain is really impressive.", pt: "A paisagem da montanha é realmente impressionante." },
+            { en: "Please call me when you get home.", pt: "Por favor, me ligue quando chegar em casa." },
+            { en: "I can't believe it is already December.", pt: "Não posso acreditar que já é dezembro." },
+            { en: "We met at university five years ago.", pt: "Nos conhecemos na universidade há cinco anos." },
+            { en: "I have been looking for my glasses for half an hour.", pt: "Estive procurando meus óculos por meia hora." },
+            { en: "I would like to book a table for four people.", pt: "Gostaria de reservar uma mesa para quatro pessoas." },
+            { en: "The flight has been delayed due to bad weather.", pt: "O voo foi atrasado devido ao mau tempo." },
+            { en: "This book is much more interesting than the other one.", pt: "Este livro é muito mais interessante que o outro." },
+            { en: "You should bundle up, it is very cold today.", pt: "Você deveria se agasalhar bem, faz muito frio hoje." },
+            { en: "I don't remember where I put the car keys.", pt: "Não me lembro onde coloquei as chaves do carro." },
+            { en: "Do you mind if I open the window a little?", pt: "Você se importa se eu abrir um pouco a janela?" },
+            { en: "I agree with you on almost everything.", pt: "Estou de acordo com você em quase tudo." },
+            { en: "It is very hard for me to wake up early on Mondays.", pt: "Custa-me muito levantar cedo às segundas." },
+            { en: "The doctor recommended me to do more exercise.", pt: "O médico me recomendou fazer mais exercícios." },
+            { en: "Have you ever been to South America?", pt: "Você já esteve alguma vez na América do Sul?" },
+            { en: "I haven't finished reading the newspaper yet.", pt: "Ainda não terminei de ler o jornal." },
+            { en: "We are going to organize a surprise party for his birthday.", pt: "Vamos organizar uma festa surpresa para o aniversário dele." },
+            { en: "Next week I will start a new project.", pt: "Na próxima semana começarei um novo projeto." },
+            { en: "Excuse me, do you know if the bank is open today?", pt: "Com licença, sabe se o banco está aberto hoje?" },
+            { en: "We have to hurry if we don't want to miss the train.", pt: "Temos que nos apressar se não quisermos perder o trem." },
+            { en: "The blue shirt looks better on you than the red one.", pt: "A camisa azul fica melhor em você que a vermelha." },
+            { en: "I would like to rent a car for three days.", pt: "Gostaria de alugar um carro por três dias." },
+            { en: "This weekend we are going to visit my grandparents.", pt: "Neste fim de semana vamos visitar meus avós." },
+            { en: "I forgot to buy milk at the supermarket.", pt: "Esqueci de comprar leite no supermercado." },
+            { en: "Last night's movie was quite boring.", pt: "O filme de ontem à noite foi bastante chato." },
+            { en: "I don't know what to order, the menu is very varied.", pt: "Não sei o que pedir, o cardápio é muito variado." },
+            { en: "It is important to maintain a balanced diet.", pt: "É importante manter uma dieta equilibrada." },
+            { en: "The traffic in this city is unbearable.", pt: "O trânsito nesta cidade é insuportável." },
+            { en: "How long does it take to get to the airport?", pt: "Quanto tempo demora para chegar ao aeroporto?" },
+            { en: "I prefer living in the countryside than in the city.", pt: "Prefiro morar no campo do que na cidade." },
+            { en: "I need a round-trip ticket to London.", pt: "Preciso de uma passagem de ida e volta para Londres." },
+            { en: "The ATM swallowed my card.", pt: "O caixa eletrônico engoliu meu cartão." },
+            { en: "I have a dentist appointment tomorrow afternoon.", pt: "Tenho uma consulta com o dentista amanhã à tarde." },
+            { en: "I would like to speak to the manager, please.", pt: "Gostaria de falar com o gerente, por favor." },
+            { en: "This is the first time I try Mexican food.", pt: "Esta é a primeira vez que provo comida mexicana." },
+            { en: "Despite the rain, we decided to go for a walk.", pt: "Apesar da chuva, decidimos sair para passear." },
+            { en: "The clothing store is right across from the bakery.", pt: "A loja de roupas fica bem em frente à padaria." },
+
+            // --- MÉDIO-AVANÇADO (151-200) ---
+            { en: "I don't think it is a good idea at this moment.", pt: "Não me parece que seja uma boa ideia neste momento." },
+            { en: "If I had known you were coming, I would have prepared something special.", pt: "Se eu soubesse que você vinha, teria preparado algo especial." },
+            { en: "I have been living in this neighborhood for over ten years.", pt: "Moro neste bairro há mais de dez anos." },
+            { en: "I hope you have a good trip and see you soon.", pt: "Espero que você tenha uma boa viagem e nos vemos em breve." },
+            { en: "As soon as I receive the news, I will call you.", pt: "Assim que eu receber as notícias, te ligarei." },
+            { en: "Even though he was tired, he kept working late.", pt: "Embora estivesse cansado, continuou trabalhando até tarde." },
+            { en: "It surprises me that nobody has complained yet.", pt: "Me surpreende que ninguém tenha reclamado ainda." },
+            { en: "The apartment we rented overlooks the sea.", pt: "O apartamento que alugamos tem vista para o mar." },
+            { en: "You have to press the red button to turn on the machine.", pt: "Você tem que apertar o botão vermelho para ligar a máquina." },
+            { en: "I regret not having studied more for the exam.", pt: "Me arrependo de não ter estudado mais para o exame." },
+            { en: "What I like most about her is her sense of humor.", pt: "O que mais gosto nela é o seu senso de humor." },
+            { en: "There is nothing better than a hot cup of coffee in the morning.", pt: "Não há nada melhor que uma xícara de café quente pela manhã." },
+            { en: "No matter how hard I try, I can't figure out this problem.", pt: "Por mais que eu tente, não consigo entender este problema." },
+            { en: "The room was so dark that we couldn't see anything.", pt: "O quarto estava tão escuro que não conseguíamos ver nada." },
+            { en: "Unless we leave now, we will be late for the meeting.", pt: "A menos que saiamos agora, chegaremos atrasados na reunião." },
+            { en: "I will explain it to you again so there are no misunderstandings.", pt: "Te explicarei outra vez para que não haja mal-entendidos." },
+            { en: "The problem is much more complex than it looks at first glance.", pt: "O problema é muito mais complexo do que parece à primeira vista." },
+            { en: "I asked him if he needed help, but he told me no.", pt: "Perguntei a ele se precisava de ajuda, mas me disse que não." },
+            { en: "I realized I had lost my wallet when I went to pay.", pt: "Percebi que tinha perdido a carteira quando fui pagar." },
+            { en: "I don't care where we go, as long as we are together.", pt: "Não me importo onde vamos, contanto que estejamos juntos." },
+            { en: "It is highly likely that we will have to postpone the event.", pt: "É muito provável que tenhamos que adiar o evento." },
+            { en: "I was thrilled to receive your birthday letter.", pt: "Fiquei muito animado em receber sua carta de aniversário." },
+            { en: "The internet connection here is too slow to work.", pt: "A conexão de internet aqui é lenta demais para trabalhar." },
+            { en: "I would be willing to help you if you explain how to do it.", pt: "Eu estaria disposto a te ajudar se você me explicar como fazer isso." },
+            { en: "It was an unforgettable experience that I will always remember.", pt: "Foi uma experiência inesquecível que sempre lembrarei." },
+            { en: "The conference will start promptly at nine in the morning.", pt: "A conferência começará pontualmente às nove da manhã." },
+            { en: "The more I study English, the easier it is to understand.", pt: "Quanto mais estudo inglês, mais fácil me resulta entendê-lo." },
+            { en: "I don't think we should worry about that small detail.", pt: "Não acho que devamos nos preocupar com esse pequeno detalhe." },
+            { en: "I really appreciate you lending me your car yesterday.", pt: "Te agradeço muito por ter me emprestado o seu carro ontem." },
+            { en: "At the end of the day, the most important thing is family.", pt: "No fim das contas, o mais importante é estar em família." },
+            { en: "We had to change our plans due to the transport strike.", pt: "Tivemos que mudar nossos planos devido à greve de transportes." },
+            { en: "As a child, I used to play in the street until it got dark.", pt: "Quando criança, costumava brincar na rua até anoitecer." },
+            { en: "I have been told the weather at this time of year is very pleasant.", pt: "Me disseram que o clima nesta época do ano é muito agradável." },
+            { en: "It is a pity you cannot join us for the party tonight.", pt: "É uma pena que você não possa nos acompanhar na festa desta noite." },
+            { en: "The company has decided to implement new security measures.", pt: "A empresa decidiu implementar novas medidas de segurança." },
+            { en: "I didn't know you were so into classical painting.", pt: "Não sabia que você gostava tanto de pintura clássica." },
+            { en: "It took me more than an hour to solve the puzzle.", pt: "Levei mais de uma hora para resolver o quebra-cabeça." },
+            { en: "I highly doubt the package will arrive before Friday afternoon.", pt: "Duvido muito que o pacote chegue antes de sexta-feira à tarde." },
+            { en: "The concert was so spectacular that people wouldn't stop clapping.", pt: "O show foi tão espetacular que as pessoas não paravam de aplaudir." },
+            { en: "In my opinion, we should look for an alternative solution to the problem.", pt: "Na minha opinião, deveríamos buscar uma solução alternativa para o problema." },
+            { en: "It is not worth arguing over something so insignificant.", pt: "Não vale a pena discutir por algo tão insignificante." },
+            { en: "The strange thing is that nobody noticed his absence.", pt: "O estranho é que ninguém percebeu a ausência dele." },
+            { en: "I wanted to ask you a huge favor, if it's not too much trouble.", pt: "Queria te pedir um favor enorme, se não for muito incômodo." },
+            { en: "I would have bought the dress if it had been on sale.", pt: "Teria comprado o vestido se estivesse na promoção." },
+            { en: "I find it fascinating to learn about different cultures and traditions.", pt: "Acho fascinante aprender sobre diferentes culturas e tradições." },
+            { en: "I wish I could take a long vacation on a tropical island.", pt: "Quem dera eu pudesse tirar férias longas em uma ilha tropical." },
+            { en: "It is essential that you read the instructions before assembling the furniture.", pt: "É fundamental que você leia as instruções antes de montar o móvel." },
+            { en: "The witness stated everything he saw during yesterday's incident.", pt: "A testemunha declarou tudo o que viu durante o incidente de ontem." },
+            { en: "I am satisfied as long as we can finish the project on time.", pt: "Fico satisfeito se pudermos terminar o projeto a tempo." },
+            { en: "At this point, nothing he says surprises me anymore.", pt: "A esta altura, já não me surpreende nada do que ele diga." },
+
+            // --- AVANÇADO (201-250) ---
+            { en: "If you had arrived five minutes earlier, you would have seen the beginning of the show.", pt: "Se você tivesse chegado cinco minutos antes, teria visto o início do show." },
+            { en: "It is imperative that all employees attend the annual meeting.", pt: "É imprescindível que todos os funcionários compareçam à reunião anual." },
+            { en: "It deeply bothers me when people litter on the street.", pt: "Me incomoda profundamente que as pessoas joguem lixo na rua." },
+            { en: "As the years went by, their friendship became increasingly stronger.", pt: "À medida que os anos passavam, a amizade deles ficava cada vez mais forte." },
+            { en: "There is no doubt that this has been a year full of unexpected challenges.", pt: "Não resta dúvida de que este foi um ano cheio de desafios inesperados." },
+            { en: "I advise you not to make any hasty decisions regarding this matter.", pt: "Te aconselho a não tomar nenhuma decisão precipitada sobre esse assunto." },
+            { en: "That restaurant has the reputation of offering the best gastronomy in town.", pt: "Aquele restaurante tem a reputação de oferecer a melhor gastronomia da cidade." },
+            { en: "Just in case it rains, I packed an umbrella in my backpack.", pt: "Para o caso de chover, coloquei um guarda-chuva na mochila." },
+            { en: "Had I known the consequences, I would never have accepted the deal.", pt: "Se soubesse das consequências, jamais teria aceitado o acordo." },
+            { en: "It is a shame that the historical museum is currently closed for renovations.", pt: "É uma pena que o museu histórico esteja fechado para reformas atualmente." },
+            { en: "I wonder if we will ever have the opportunity to travel to outer space.", pt: "Me pergunto se alguma vez teremos a oportunidade de viajar para o espaço exterior." },
+            { en: "Lack of communication is usually the main cause of conflicts within the team.", pt: "A falta de comunicação costuma ser a principal causa de conflitos na equipe." },
+            { en: "Before signing the contract, make sure to read the fine print carefully.", pt: "Antes de assinar o contrato, certifique-se de ler bem as letras miúdas." },
+            { en: "Despite their relentless efforts, they failed to achieve the intended goal.", pt: "Apesar de seus esforços incansáveis, não conseguiram alcançar o objetivo previsto." },
+            { en: "I was left speechless when I saw the incredible gift they had prepared for me.", pt: "Fiquei sem palavras ao ver o incrível presente que tinham preparado para mim." },
+            { en: "It is advisable that we review the budget before approving new monthly expenses.", pt: "Convém que revisemos o orçamento antes de aprovar novos gastos mensais." },
+            { en: "We cannot afford the luxury of wasting such valuable resources right now.", pt: "Não podemos nos dar ao luxo de desperdiçar recursos tão valiosos agora mesmo." },
+            { en: "Sustainable development is key to ensuring a prosperous future for upcoming generations.", pt: "O desenvolvimento sustentável é chave para garantir um futuro próspero às novas gerações." },
+            { en: "I am fully aware that they have been working very hard to overcome this financial crisis.", pt: "Tenho certeza de que estiveram trabalhando muito duro para superar esta crise financeira." },
+            { en: "No matter what happens, you will always have my unconditional support in your projects.", pt: "Aconteça o que acontecer, sempre contará com meu apoio incondicional em seus projetos." },
+            { en: "It is evident that technology has completely transformed our way of interacting daily.", pt: "Fica evidente que a tecnologia transformou nossa forma de interagir diariamente." },
+            { en: "At first glance it seems simple, but it requires a lot of technique and concentration.", pt: "À primeira vista parece simples, mas exige muita técnica e concentração." },
+            { en: "I am fascinated by the human being's capacity to adapt in the face of adversity.", pt: "Me fascina a capacidade de adaptação que o ser humano tem diante das adversidades." },
+            { en: "Under no circumstances should you share your banking details via email.", pt: "Sob nenhuma circunstância você deve compartilhar seus dados bancários por e-mail." },
+            { en: "It is of utmost importance that we stay calm and follow the security protocol.", pt: "É de suma importância que mantenhamos a calma e sigamos o protocolo de segurança." },
+            { en: "It took the writer almost a decade to finish his most renowned masterpiece.", pt: "O escritor levou quase uma década para concluir sua obra-prima mais reconhecida." },
+            { en: "To make matters worse, the car broke down right in the middle of the highway.", pt: "Para piorar as coisas, o carro quebrou bem no meio da rodovia." },
+            { en: "This company's value proposition stands out for its innovative and ecological approach.", pt: "A proposta de valor desta empresa se destaca por seu enfoque inovador e ecológico." },
+            { en: "It is not that I don't want to help you, it's that I literally have no free time today.", pt: "Não é que eu não queira te ajudar, é que literalmente não tenho tempo livre hoje." },
+            { en: "I am proud to see how much you have progressed since you started this difficult course.", pt: "Me orgulha ver o quanto você progrediu desde que começou este curso difícil." },
+            { en: "Unless there is a last-minute change of plans, I will see you at eight.", pt: "A não ser que haja uma mudança de planos de última hora, nos vemos às oito." },
+            { en: "The report meticulously details the pros and cons of the proposed investment.", pt: "O relatório detalha minuciosamente os prós e contras do investimento proposto." },
+            { en: "I find it unbelievable that these types of basic computer errors keep happening.", pt: "Me parece insólito que continuem ocorrendo este tipo de erros de informática tão básicos." },
+            { en: "With the purpose of improving service quality, we will be conducting some surveys.", pt: "Com o propósito de melhorar a qualidade do serviço, realizaremos algumas pesquisas." },
+            { en: "It is hard to believe that such an arid landscape hides such rich and fascinating biodiversity.", pt: "Custa acreditar que uma paisagem tão árida esconda uma biodiversidade tão rica e fascinante." },
+            { en: "Taking into account the current circumstances, I believe we took the best route.", pt: "Levando em conta as circunstâncias atuais, creio que tomamos a melhor rota." },
+            { en: "I do not rule out the possibility of moving abroad for work reasons next year.", pt: "Não descarto a possibilidade de me mudar para o exterior por motivos de trabalho no próximo ano." },
+            { en: "It is amazing how music can evoke such deeply rooted memories and emotions.", pt: "É assombroso como a música pode evocar memórias e emoções tão profundamente arraigadas." },
+            { en: "The sooner we address this internal conflict, the less impact it will have on our productivity.", pt: "Quanto antes abordarmos este conflito interno, menor será o impacto em nossa produtividade." },
+            { en: "I am relieved to know that all the legal paperwork has already been sorted out.", pt: "Fico tranquilo sabendo que toda a papelada legal já está resolvida." },
+            { en: "The conference exceeded all expectations, bringing brilliant ideas for the sector's future.", pt: "A conferência superou todas as expectativas, trazendo ideias brilhantes para o futuro do setor." },
+            { en: "By no means will I allow my employees to be treated with disrespect.", pt: "De modo algum permitirei que tratem meus funcionários com falta de respeito." },
+            { en: "The chef uses local ingredients to enhance the authentic flavor of every traditional dish.", pt: "O chef usa ingredientes locais para realçar o sabor autêntico de cada prato tradicional." },
+            { en: "It would be a huge mistake to ignore the warnings issued by the security department.", pt: "Seria um erro crasso ignorar os avisos emitidos pelo departamento de segurança." },
+            { en: "Consequently, we have decided to completely restructure the corporate marketing department.", pt: "Por conseguinte, decidimos reestruturar completamente o departamento de marketing corporativo." },
+            { en: "Perseverance is the distinguishing trait of people who manage to achieve their highest dreams.", pt: "A perseverança é o traço distintivo das pessoas que conseguem alcançar seus maiores sonhos." },
+            { en: "I am fascinated by Gothic architecture and the majesty of ancient European cathedrals.", pt: "Me fascina a arquitetura gótica e a majestosidade das antigas catedrais europeias." },
+            { en: "In short, the experience abroad was the turning point in his career.", pt: "Em suma, a experiência no exterior foi o ponto de virada na sua carreira." },
+            { en: "The use of mobile devices during the final exam is strictly prohibited.", pt: "É estritamente proibido o uso de dispositivos móveis durante a realização do exame final." },
+            { en: "Finally, I managed to master English pronunciation thanks to my consistency and daily practice.", pt: "Finalmente, consegui dominar a pronúncia em inglês graças à minha constância e prática diária." }
+        ];
+
+        const dom = {
+            quadro: document.getElementById('quadroImagem'), 
+            painel: document.getElementById('painelBotoes'),
+            frase: document.getElementById('fraseAlvo'),
+            pt: document.getElementById('traducaoPt'),
+            btnGravar: document.getElementById('btnGravar'),
+            lblGravar: document.getElementById('lbl-gravar'),
+            btnOuvir: document.getElementById('btnOuvir'),
+            status: document.getElementById('status'),
+            resultado: document.getElementById('resultadoTela'),
+            tagLocal: document.getElementById('tagLocal')
+        };
+
+        let indiceAtual = 0;
+        let fraseAtualIngles = ""; 
+        
+        // Memória separada para o app de Inglês
+        let progressoSalvo = JSON.parse(localStorage.getItem('progressoInglesProV1')) || [];
+        
+        let isRecording = false; 
+
+        // --- MOTOR DE ÁUDIO NATIVO (SONS DE ACERTO/ERRO) ---
+        let audioCtx;
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function tocarSomAcerto() {
+            try {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(523.25, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(1046.50, audioCtx.currentTime + 0.1); 
+                gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.3);
+            } catch(e) {}
+        }
+
+        function tocarSomErro() {
+            try {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(150, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(100, audioCtx.currentTime + 0.3);
+                gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.3);
+            } catch(e) {}
+        }
+
+        // --- SISTEMA DE VOZ DO ROBÔ (INGLÊS) ---
+        dom.btnOuvir.addEventListener('click', () => {
+            initAudio(); 
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel(); 
+                const robo = new SpeechSynthesisUtterance(fraseAtualIngles);
+                robo.lang = 'en-US'; 
+                robo.rate = 0.85; 
+                window.speechSynthesis.speak(robo);
+            }
+        });
+
+        function inicializarApp() {
+            for (let i = 0; i < listaDeFrases.length; i++) {
+                let botao = document.createElement("button");
+                botao.innerText = (i + 1).toString().padStart(3, '0');
+                botao.className = "botao-numero";
+                botao.id = "btn-" + i;
+                if (progressoSalvo.includes(i)) botao.classList.add('concluido');
+                
+                botao.addEventListener("click", () => {
+                    initAudio();
+                    mudarFrase(i);
+                });
+                
+                dom.painel.appendChild(botao);
+            }
+            mudarFrase(progressoSalvo.length > 0 ? Math.min(Math.max(...progressoSalvo) + 1, listaDeFrases.length - 1) : 0);
+        }
+
+        function mudarFrase(indice) {
+            indiceAtual = indice;
+            fraseAtualIngles = listaDeFrases[indice].en;
+            dom.frase.innerText = fraseAtualIngles;
+            dom.pt.innerText = listaDeFrases[indice].pt;
+            
+            document.querySelectorAll('.botao-numero').forEach(b => b.classList.remove('ativo'));
+            const btn = document.getElementById("btn-" + indice);
+            if(btn) {
+                btn.classList.add('ativo');
+                btn.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+
+            dom.resultado.innerHTML = "";
+            dom.status.innerText = "Aperte 'Falar' e leia a frase.";
+            dom.status.style.color = "var(--text-secondary)";
+
+            const imgSorteada = imagensDeFundo[Math.floor(Math.random() * imagensDeFundo.length)];
+            dom.quadro.style.backgroundImage = `url('${imgSorteada.url}')`;
+            dom.tagLocal.innerText = `📍 ${imgSorteada.nome}`;
+            
+            if (isRecording) {
+                 dom.btnGravar.click(); 
+            }
+        }
+
+        // --- SISTEMA ROBUSTO DO MICROFONE (INGLÊS) ---
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        let recognition = null; 
+
+        if (SpeechRecognition) {
+            dom.btnGravar.addEventListener('click', () => {
+                
+                if (isRecording && recognition) {
+                    try { recognition.stop(); } catch(e) {}
+                    return;
+                }
+                
+                recognition = new SpeechRecognition();
+                recognition.lang = 'en-US'; 
+                recognition.interimResults = false;
+
+                recognition.onstart = () => {
+                    isRecording = true;
+                    dom.btnGravar.classList.add('gravando');
+                    dom.lblGravar.innerText = "Parar"; 
+                    dom.status.innerText = "🎤 Ouvindo... Fale agora!";
+                    dom.status.style.color = "var(--accent-blue)"; 
+                    dom.resultado.innerHTML = "";
+                };
+
+                recognition.onend = () => {
+                    isRecording = false;
+                    dom.btnGravar.classList.remove('gravando');
+                    dom.lblGravar.innerText = "Falar";
+                };
+
+                recognition.onresult = (evento) => {
+                    const fraseFalada = evento.results[0][0].transcript;
+                    dom.status.innerText = `Você disse: "${fraseFalada}"`;
+                    dom.status.style.color = "var(--text-secondary)";
+                    analisarPronuncia(fraseAtualIngles, fraseFalada);
+                };
+
+                recognition.onerror = (evento) => {
+                    dom.status.innerText = "❌ Não entendi ou houve um erro. Tente de novo.";
+                    dom.status.style.color = "var(--error-red)";
+                    isRecording = false;
+                    dom.btnGravar.classList.remove('gravando');
+                    dom.lblGravar.innerText = "Falar";
+                };
+
+                try { recognition.start(); } catch(e) {}
+            });
+
+        } else {
+            dom.status.innerText = "⚠️ Seu navegador não suporta reconhecimento de voz.";
+            dom.btnGravar.style.display = "none";
+        }
+
+        // --- LÓGICA DE COMPARAÇÃO DE PRONÚNCIA ---
+        function analisarPronuncia(alvo, falada) {
+            
+            // Remove pontuações e apóstrofos (ex: "don't" vira "dont") para não dar erro na comparação visual!
+            const limparTexto = (texto) => {
+                return texto.toLowerCase()
+                            .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+                            .replace(/[.,!?¡¿'"-]/g, "")
+                            .trim();
+            };
+            
+            let alvoLimpo = limparTexto(alvo).split(" ");
+            let faladaLimpa = limparTexto(falada).split(" ");
+            let palabrasOriginais = alvo.split(" "); // Guarda original para mostrar bonito na tela
+
+            let htmlFinal = "";
+            let acertouTudo = true;
+
+            for (let i = 0; i < alvoLimpo.length; i++) {
+                let pCerta = alvoLimpo[i];
+                let pDita = faladaLimpa[i] || ""; 
+                let pVisual = palabrasOriginais[i] || pCerta; 
+
+                if (pCerta === pDita) {
+                    htmlFinal += `<span class="correto">${pVisual} </span>`;
+                } else {
+                    htmlFinal += `<span class="errado">${pVisual} </span>`;
+                    acertouTudo = false;
+                }
+            }
+
+            dom.resultado.innerHTML = htmlFinal;
+
+            if (acertouTudo) {
+                tocarSomAcerto(); 
+                dom.status.innerText = "🎉 Pronúncia Perfeita! Gold Star!";
+                dom.status.style.color = "var(--success-green)";
+                
+                if (!progressoSalvo.includes(indiceAtual)) {
+                    progressoSalvo.push(indiceAtual);
+                    localStorage.setItem('progressoInglesProV1', JSON.stringify(progressoSalvo));
+                    document.getElementById("btn-" + indiceAtual).classList.add('concluido');
+                }
+                
+                setTimeout(() => {
+                    if(indiceAtual < listaDeFrases.length - 1) {
+                        mudarFrase(indiceAtual + 1);
+                    } else {
+                        dom.status.innerText = "🏆 PARABÉNS! Você completou todo o curso!";
+                    }
+                }, 1800);
+            } else {
+                tocarSomErro(); 
+                dom.status.innerText = "❌ Algumas palavras falharam. Tente de novo!";
+                dom.status.style.color = "var(--error-red)";
+            }
+        }
+
+        inicializarApp();
+    </script>
+</body>
+</html>
